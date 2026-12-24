@@ -11,17 +11,18 @@ and subtle borders.
 | Theme | Appearance | Background | Surface | Selection | Border | Effect |
 | --- | --- | --- | --- | --- | --- | --- |
 | Spiderweave | Dark | `#050A14` | `#050A14` | `#1C2D44` | `#1B2A3E` | Blurred |
-| Spiderweave Black | Dark | `#000000` | `#000000` | `#262626` | `#202020` | Blurred |
+| Spiderweave Black | Dark | `#080808` | `#080808` | `#2A2A2A` | `#242424` | Blurred |
 
 Both themes use an 80%-opaque window background over native blur. Panels, tabs,
 the status bar, toolbar, and title bar are translucent overlays of the
 background color, so the blur shows through across the whole window.
 
-Spiderweave Black is the OLED variant: its background is pure black, its
-surfaces are neutral near-black grays, its borders are a barely visible dark
-gray, and its text is neutral without a blue cast. It uses the same accent
-colors as Spiderweave; only the neutral ramp, borders, selection, and diagnostic
-and diff backgrounds differ, with slightly lighter text.
+Spiderweave Black is the near-black variant: its background is a slightly
+lifted `#080808` instead of pure black, its surfaces are neutral near-black
+grays, its borders are a barely visible dark gray, and its text is neutral
+without a blue cast. It uses the same accent colors as Spiderweave; only the
+neutral ramp, borders, selection, and diagnostic and diff backgrounds differ,
+with slightly lighter text.
 
 ## Install
 
@@ -66,12 +67,12 @@ the main repository.
 
 | Role | Spiderweave | Spiderweave Black |
 | --- | --- | --- |
-| Background | `#050A14` | `#000000` |
-| Surface | `#050A14` | `#000000` |
-| Surface alt | `#101D30` | `#141414` |
-| Selection | `#1C2D44` | `#262626` |
-| Active line | `#09121F` | `#1A1A1A` |
-| Border | `#1B2A3E` | `#202020` |
+| Background | `#050A14` | `#080808` |
+| Surface | `#050A14` | `#080808` |
+| Surface alt | `#101D30` | `#181818` |
+| Selection | `#1C2D44` | `#2A2A2A` |
+| Active line | `#09121F` | `#1E1E1E` |
+| Border | `#1B2A3E` | `#242424` |
 | Tree line | `#52657B` | `#6E6E6E` |
 | Text | `#CBD6E6` | `#DEDEDE` |
 | Secondary text | `#A8BBCD` | `#BDBDBD` |
@@ -97,19 +98,19 @@ the main repository.
 
 Both themes set `background.appearance` to `blurred` and share the same
 transparency structure. Spiderweave uses a `#050A14CC` window background and
-Spiderweave Black uses `#000000CC` (80% opacity). Every major surface is a
+Spiderweave Black uses `#080808CC` (80% opacity). Every major surface is a
 translucent overlay on top of the window:
 
 | Surface | Spiderweave | Spiderweave Black | Overlay |
 | --- | --- | --- | --- |
-| Panels and base surfaces | `#050A1426` | `#00000026` | 15% |
-| Status bar | `#050A14E6` | `#000000E6` | 90% |
-| Title bar | `#050A14E6` | `#000000E6` | 90% |
-| Toolbar and tab bar | `#050A141A` | `#0000001A` | 10% |
-| Active tab | `#050A144D` | `#0000004D` | 30% |
+| Panels and base surfaces | `#050A1426` | `#08080826` | 15% |
+| Status bar | `#050A14E6` | `#080808E6` | 90% |
+| Title bar | `#050A14E6` | `#080808E6` | 90% |
+| Toolbar and tab bar | `#050A141A` | `#0808081A` | 10% |
+| Active tab | `#050A144D` | `#0808084D` | 30% |
 | Inactive tab, editor, gutter, terminal | transparent | transparent | 0% |
-| Elevated surfaces | `#101D30E6` | `#141414E6` | 90% |
-| Elements | `#101D3099` | `#14141499` | 60% |
+| Elevated surfaces | `#101D30E6` | `#181818E6` | 90% |
+| Elements | `#101D3099` | `#18181899` | 60% |
 
 With the 80% window tint, panels land around 83% effective opacity and popups
 around 98%, so the interface stays readable while the blur remains visible. To
