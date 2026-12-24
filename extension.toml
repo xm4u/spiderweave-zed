@@ -3,5 +3,5 @@ name = "Spiderweave"
 version = "0.2.3"
 schema_version = 1
 authors = ["xm4u"]
-description = "Dark Zed themes with navy and near-black neutral OLED surfaces, subtle borders, and muted chromatic accents."
+description = "Dark Zed themes with navy and near-black surfaces, subtle borders, muted chromatic accents, and an optional opaque mode."
 repository = "https://github.com/xm4u/spiderweave-zed"

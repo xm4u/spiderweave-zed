@@ -3,15 +3,16 @@
 Spiderweave is a dark theme for [Zed](https://zed.dev) with near-black navy
 surfaces, cool blue-grey text, and muted chromatic accents. It is the official
 Zed port of the [Spiderweave](https://github.com/xm4u/spiderweave) color theme
-and includes the OLED-friendly **Spiderweave Black** variant with neutral grays
-and subtle borders.
+and includes the near-black **Spiderweave Black** variant with neutral grays
+and subtle borders. Both themes use a blurred window by default, with an
+optional opaque mode configured in your own settings.
 
 ## Themes
 
 | Theme | Appearance | Background | Surface | Selection | Border | Effect |
 | --- | --- | --- | --- | --- | --- | --- |
-| Spiderweave | Dark | `#050A14` | `#050A14` | `#1C2D44` | `#1B2A3E` | Blurred |
-| Spiderweave Black | Dark | `#080808` | `#080808` | `#2A2A2A` | `#242424` | Blurred |
+| Spiderweave | Dark | `#050A14` | `#0C1626` | `#1C2D44` | `#1B2A3E` | Blurred |
+| Spiderweave Black | Dark | `#080808` | `#101010` | `#2A2A2A` | `#242424` | Blurred |
 
 Both themes use an 80%-opaque window background over native blur. Panels, tabs,
 the status bar, toolbar, and title bar are translucent overlays of the
@@ -56,7 +57,9 @@ Zed picks up `extension.toml` and both themes in `themes/`.
 }
 ```
 
-Use `"Spiderweave Black"` for the OLED variant.
+Use `"Spiderweave Black"` for the near-black variant. Both themes use a blurred
+window by default; see [Opaque background](#opaque-background) to switch to
+opaque without editing the theme.
 
 ## Palette
 
@@ -68,7 +71,7 @@ the main repository.
 | Role | Spiderweave | Spiderweave Black |
 | --- | --- | --- |
 | Background | `#050A14` | `#080808` |
-| Surface | `#050A14` | `#080808` |
+| Surface | `#0C1626` | `#101010` |
 | Surface alt | `#101D30` | `#181818` |
 | Selection | `#1C2D44` | `#2A2A2A` |
 | Active line | `#09121F` | `#1E1E1E` |
@@ -116,7 +119,88 @@ With the 80% window tint, panels land around 83% effective opacity and popups
 around 98%, so the interface stays readable while the blur remains visible. To
 make a theme more opaque, raise the alpha of `background` in its theme file:
 `cc` is 80%, `d9` is 85%, and `e6` is 90%. Blur is supported natively on macOS.
-On Linux, support depends on the compositor (KDE Wayland).
+On Linux, support depends on the compositor (KDE Wayland). To switch to an
+opaque window without editing the theme, see
+[Opaque background](#opaque-background).
+
+## Opaque background
+
+Both themes ship with `"background.appearance": "blurred"`. If you prefer an
+opaque window, add a `theme_overrides` entry to your own Zed `settings.json`
+(open it from the command palette with `zed: open settings file`). The override
+lives in your settings rather than in the theme, so it is local to your
+machine and survives extension updates.
+
+```json
+{
+  "theme_overrides": {
+    "Spiderweave": {
+      "background.appearance": "opaque"
+    },
+    "Spiderweave Black": {
+      "background.appearance": "opaque"
+    }
+  }
+}
+```
+
+Only the override for the active theme is applied; include both entries so the
+window mode follows whichever variant you select. Merge `theme_overrides` into
+your existing settings if you already have one. To go back to the default blur,
+remove the entry or set `"background.appearance"` back to `"blurred"`.
+
+That override disables native window blur and transparency. Because the themes
+use translucent surface overlays, those overlays still composite over the now
+opaque window, so the base background becomes slightly darker (roughly
+`#040810` for Spiderweave and `#060606` for Spiderweave Black).
+
+For a fully solid opaque look using the palette's surface colors, override the
+structural surfaces too:
+
+```json
+{
+  "theme_overrides": {
+    "Spiderweave": {
+      "background.appearance": "opaque",
+      "background": "#050a14ff",
+      "surface.background": "#0c1626ff",
+      "elevated_surface.background": "#101d30ff",
+      "panel.background": "#0c1626ff",
+      "status_bar.background": "#0c1626ff",
+      "title_bar.background": "#0c1626ff",
+      "title_bar.inactive_background": "#0c1626ff",
+      "toolbar.background": "#0c1626ff",
+      "tab_bar.background": "#0c1626ff",
+      "tab.inactive_background": "#0c1626ff",
+      "tab.active_background": "#050a14ff",
+      "editor.background": "#050a14ff",
+      "editor.gutter.background": "#050a14ff",
+      "editor.subheader.background": "#101d30ff",
+      "terminal.background": "#050a14ff",
+      "terminal.ansi.background": "#050a14ff"
+    },
+    "Spiderweave Black": {
+      "background.appearance": "opaque",
+      "background": "#080808ff",
+      "surface.background": "#101010ff",
+      "elevated_surface.background": "#181818ff",
+      "panel.background": "#101010ff",
+      "status_bar.background": "#101010ff",
+      "title_bar.background": "#101010ff",
+      "title_bar.inactive_background": "#101010ff",
+      "toolbar.background": "#101010ff",
+      "tab_bar.background": "#101010ff",
+      "tab.inactive_background": "#101010ff",
+      "tab.active_background": "#080808ff",
+      "editor.background": "#080808ff",
+      "editor.gutter.background": "#080808ff",
+      "editor.subheader.background": "#181818ff",
+      "terminal.background": "#080808ff",
+      "terminal.ansi.background": "#080808ff"
+    }
+  }
+}
+```
 
 ## Semantic map
 
