@@ -4,24 +4,24 @@ Spiderweave is a dark theme for [Zed](https://zed.dev) with near-black navy
 surfaces, cool blue-grey text, and muted chromatic accents. It is the official
 Zed port of the [Spiderweave](https://github.com/xm4u/spiderweave) color theme
 and includes the OLED-friendly **Spiderweave Black** variant with neutral grays
-and light gray borders.
+and subtle borders.
 
 ## Themes
 
 | Theme | Appearance | Background | Surface | Selection | Border | Effect |
 | --- | --- | --- | --- | --- | --- | --- |
 | Spiderweave | Dark | `#050A14` | `#050A14` | `#1C2D44` | `#1B2A3E` | Blurred |
-| Spiderweave Black | Dark | `#000000` | `#000000` | `#262626` | `#808080` | Blurred |
+| Spiderweave Black | Dark | `#000000` | `#000000` | `#262626` | `#202020` | Blurred |
 
 Both themes use an 80%-opaque window background over native blur. Panels, tabs,
 the status bar, toolbar, and title bar are translucent overlays of the
 background color, so the blur shows through across the whole window.
 
 Spiderweave Black is the OLED variant: its background is pure black, its
-surfaces are neutral near-black grays, its borders are light gray, and its text
-is neutral without a blue cast. It uses the same accent colors as Spiderweave;
-only the neutral ramp, borders, selection, and diagnostic and diff backgrounds
-differ, with slightly lighter text.
+surfaces are neutral near-black grays, its borders are a barely visible dark
+gray, and its text is neutral without a blue cast. It uses the same accent
+colors as Spiderweave; only the neutral ramp, borders, selection, and diagnostic
+and diff backgrounds differ, with slightly lighter text.
 
 ## Install
 
@@ -71,7 +71,7 @@ the main repository.
 | Surface alt | `#101D30` | `#141414` |
 | Selection | `#1C2D44` | `#262626` |
 | Active line | `#09121F` | `#1A1A1A` |
-| Border | `#1B2A3E` | `#808080` |
+| Border | `#1B2A3E` | `#202020` |
 | Tree line | `#52657B` | `#6E6E6E` |
 | Text | `#CBD6E6` | `#DEDEDE` |
 | Secondary text | `#A8BBCD` | `#BDBDBD` |
