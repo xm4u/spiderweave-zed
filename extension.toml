@@ -1,0 +1,7 @@
+id = "spiderweave"
+name = "Spiderweave"
+version = "0.1.0"
+schema_version = 1
+authors = ["xm4u"]
+description = "A dark Zed theme with navy surfaces, cool text, and muted chromatic accents."
+repository = "https://github.com/xm4u/spiderweave-zed"
