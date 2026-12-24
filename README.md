@@ -3,21 +3,23 @@
 Spiderweave is a dark theme for [Zed](https://zed.dev) with near-black navy
 surfaces, cool blue-grey text, and muted chromatic accents. It is the official
 Zed port of the [Spiderweave](https://github.com/xm4u/spiderweave) color theme
-and includes the OLED-friendly **Spiderweave Black** variant.
+and includes the OLED-friendly **Spiderweave Black** variant with neutral grays
+and light gray borders.
 
 ## Themes
 
-| Theme | Appearance | Background | Surface | Selection | Effect |
-| --- | --- | --- | --- | --- | --- |
-| Spiderweave | Dark | `#050A14` | `#050A14` | `#1C2D44` | Blurred |
-| Spiderweave Black | Dark | `#000000` | `#000000` | `#1B2C43` | Blurred |
+| Theme | Appearance | Background | Surface | Selection | Border | Effect |
+| --- | --- | --- | --- | --- | --- | --- |
+| Spiderweave | Dark | `#050A14` | `#050A14` | `#1C2D44` | `#1B2A3E` | Blurred |
+| Spiderweave Black | Dark | `#000000` | `#000000` | `#262626` | `#808080` | Blurred |
 
 Both themes use an 80%-opaque window background over native blur. Panels, tabs,
 the status bar, toolbar, and title bar are translucent overlays of the
 background color, so the blur shows through across the whole window.
 
-Spiderweave Black is the OLED variant: its background is pure black while its
-surfaces keep a faint blue tint. It uses the same accent colors as Spiderweave;
+Spiderweave Black is the OLED variant: its background is pure black, its
+surfaces are neutral near-black grays, its borders are light gray, and its text
+is neutral without a blue cast. It uses the same accent colors as Spiderweave;
 only the neutral ramp, borders, selection, and diagnostic and diff backgrounds
 differ, with slightly lighter text.
 
@@ -66,14 +68,14 @@ the main repository.
 | --- | --- | --- |
 | Background | `#050A14` | `#000000` |
 | Surface | `#050A14` | `#000000` |
-| Surface alt | `#101D30` | `#0C1422` |
-| Selection | `#1C2D44` | `#1B2C43` |
-| Active line | `#09121F` | `#07101C` |
-| Border | `#1B2A3E` | `#18263A` |
-| Tree line | `#52657B` | `#566A82` |
-| Text | `#CBD6E6` | `#D0DAE9` |
-| Secondary text | `#A8BBCD` | `#ACC0D2` |
-| Muted | `#71849D` | `#7589A2` |
+| Surface alt | `#101D30` | `#141414` |
+| Selection | `#1C2D44` | `#262626` |
+| Active line | `#09121F` | `#1A1A1A` |
+| Border | `#1B2A3E` | `#808080` |
+| Tree line | `#52657B` | `#6E6E6E` |
+| Text | `#CBD6E6` | `#DEDEDE` |
+| Secondary text | `#A8BBCD` | `#BDBDBD` |
+| Muted | `#71849D` | `#8C8C8C` |
 | Red / keywords | `#D97B87` | `#D97B87` |
 | Error | `#E18B91` | `#E18B91` |
 | Blue / functions | `#86B6E0` | `#86B6E0` |
@@ -83,13 +85,13 @@ the main repository.
 | Lavender / constants | `#B7A3D6` | `#B7A3D6` |
 | Peach / annotations | `#DDA08A` | `#DDA08A` |
 | Periwinkle / properties | `#9EAED1` | `#9EAED1` |
-| Error background | `#20151F` | `#1A101A` |
-| Warning background | `#211D12` | `#1B170E` |
-| Info background | `#111D2A` | `#0E1824` |
-| Success background | `#132119` | `#0F1B14` |
-| Diff add | `#14291F` | `#102218` |
-| Diff delete | `#2A1925` | `#23141F` |
-| Diff change | `#14263A` | `#102133` |
+| Error background | `#20151F` | `#1A1212` |
+| Warning background | `#211D12` | `#1A1710` |
+| Info background | `#111D2A` | `#141414` |
+| Success background | `#132119` | `#111A12` |
+| Diff add | `#14291F` | `#121C14` |
+| Diff delete | `#2A1925` | `#1F1317` |
+| Diff change | `#14263A` | `#161616` |
 
 ## Transparency
 
@@ -106,8 +108,8 @@ translucent overlay on top of the window:
 | Toolbar and tab bar | `#050A141A` | `#0000001A` | 10% |
 | Active tab | `#050A144D` | `#0000004D` | 30% |
 | Inactive tab, editor, gutter, terminal | transparent | transparent | 0% |
-| Elevated surfaces | `#101D30E6` | `#0C1422E6` | 90% |
-| Elements | `#101D3099` | `#0C142299` | 60% |
+| Elevated surfaces | `#101D30E6` | `#141414E6` | 90% |
+| Elements | `#101D3099` | `#14141499` | 60% |
 
 With the 80% window tint, panels land around 83% effective opacity and popups
 around 98%, so the interface stays readable while the blur remains visible. To
@@ -142,10 +144,12 @@ for elevated surfaces and elements.
 
 Diagnostic and version-control colors use the dedicated backgrounds
 (`error_bg`, `warning_bg`, `info_bg`, `success_bg`) and diff backgrounds
-(`diff_add`, `diff_delete`, `diff_change`) of each variant. Terminal ANSI
+(`diff_add`, `diff_delete`, `diff_change`) of each variant. In Spiderweave
+Black, all neutral UI colors are pure grayscale; only the semantic accents and
+the subtle diagnostic and diff background tints retain color. Terminal ANSI
 colors use the semantic accents; their dim and bright shades are shared across
-both themes, while neutral ANSI slots follow each variant's background,
-surface, and text colors.
+both themes, while neutral ANSI slots follow each variant's background, surface,
+and text colors.
 
 ## Project structure
 
